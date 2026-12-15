@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3143
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.forestrytechniciansupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3143")
+  (:iri-base "https://itonami.cloud/ns/forestry-technician-support#")
+
+  (class :forestry-technician-support/TechnicianRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/technicianName :forestry-technician-support/iscoCode :forestry-technician-support/certificationLevel :forestry-technician-support/specialisationArea :forestry-technician-support/registrationDate :forestry-technician-support/activeStatus])
+    (:invariant "All technical actions proposed by technicians must pass through the governor gate; the governor never executes actions directly and requires")
+    (:meaning "Governor"))
+
+  (class :forestry-technician-support/ForestStand
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/standName :forestry-technician-support/geographicZone :forestry-technician-support/totalAreaHectares :forestry-technician-support/dominantSpecies :forestry-technician-support/standAgeYears :forestry-technician-support/managementStatus])
+    (:invariant "Field assessments are always proposals until explicitly approved by the governor; no assessment may be marked as final without governor appr")
+    (:meaning "Proposal"))
+
+  (class :forestry-technician-support/FieldAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/assessmentDate :forestry-technician-support/assessmentType :forestry-technician-support/observationNotes :forestry-technician-support/recommendationSummary :forestry-technician-support/proposalStatus :forestry-technician-support/governorApprovalRequired])
+    (:invariant "Risk flags with severity of 'critical' or category of 'wildfire' must be escalated to a human forester before any mitigation action is propo")
+    (:meaning "Escalation"))
+
+  (class :forestry-technician-support/TestProtocol
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/protocolName :forestry-technician-support/methodologyDescription :forestry-technician-support/expectedOutcome :forestry-technician-support/actualResult :forestry-technician-support/testDate :forestry-technician-support/resultPass])
+    (:invariant "Scheduled site visits with requiredPersonnel exceeding 2 or visitPurpose of 'emergency response' require human sign-off before scheduling.")
+    (:meaning "Authorization"))
+
+  (class :forestry-technician-support/RiskFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/riskCategory :forestry-technician-support/riskSeverity :forestry-technician-support/riskDescription :forestry-technician-support/flaggedDate :forestry-technician-support/escalationRequired :forestry-technician-support/mitigationProposed])
+    (:invariant "Test protocol results must be recorded within 72 hours of testDate; unvalidated results older than 72 hours are flagged as stale.")
+    (:meaning "Validator"))
+
+  (class :forestry-technician-support/ScheduledSiteVisit
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-technician-support/DomainGovernedArtifact])
+    (:primary-key :forestry-technician-support/entityId)
+    (:required [:forestry-technician-support/entityId :forestry-technician-support/visitPurpose :forestry-technician-support/scheduledDate :forestry-technician-support/requiredPersonnel :forestry-technician-support/visitStatus :forestry-technician-support/humanSignOffRequired :forestry-technician-support/visitNotes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposed scheduled site visit to a forest stand, including purpose, timing, and required personnel."))
+
+  (relation :forestry-technician-support/technicianConductsAssessment
+    (:from :forestry-technician-support/TechnicianRegistration)
+    (:to :forestry-technician-support/FieldAssessment)
+    (:foreign-key :forestry-technician-support/entityId))
+
+  (relation :forestry-technician-support/assessmentCoversStand
+    (:from :forestry-technician-support/FieldAssessment)
+    (:to :forestry-technician-support/ForestStand)
+    (:foreign-key :forestry-technician-support/entityId))
+
+  (relation :forestry-technician-support/standHasTestProtocol
+    (:from :forestry-technician-support/ForestStand)
+    (:to :forestry-technician-support/TestProtocol)
+    (:foreign-key :forestry-technician-support/entityId))
+
+  (relation :forestry-technician-support/standHasRiskFlag
+    (:from :forestry-technician-support/ForestStand)
+    (:to :forestry-technician-support/RiskFlag)
+    (:foreign-key :forestry-technician-support/entityId))
+
+  (relation :forestry-technician-support/technicianProposesVisit
+    (:from :forestry-technician-support/TechnicianRegistration)
+    (:to :forestry-technician-support/ScheduledSiteVisit)
+    (:foreign-key :forestry-technician-support/entityId))
+
+  (action :forestry-technician-support/register-technician
+    (:target :forestry-technician-support/TechnicianRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new forestry technician with credentials, specialisation, and certification details under governor oversight."))
+
+  (action :forestry-technician-support/submit-field-assessment
+    (:target :forestry-technician-support/FieldAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposed field assessment for a forest stand, routed through the governor for approval gating."))
+
+  (action :forestry-technician-support/raise-risk-flag
+    (:target :forestry-technician-support/RiskFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a risk flag for pest, disease, wildfire, or other hazards on a forest stand, with mandatory escalation for critical risks."))
+
+  (action :forestry-technician-support/schedule-site-visit
+    (:target :forestry-technician-support/ScheduledSiteVisit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a scheduled site visit to a forest stand, requiring human sign-off for critical visits."))
+
+  (action :forestry-technician-support/record-test-result
+    (:target :forestry-technician-support/TestProtocol)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the actual result of a test protocol execution and evaluate pass/fail against expected outcomes."))
+
+)
