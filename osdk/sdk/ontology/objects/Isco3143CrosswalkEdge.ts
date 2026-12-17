@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldAssessment } from './FieldAssessment.js';
-import type { ScheduledSiteVisit } from './ScheduledSiteVisit.js';
+import type { Isco3143ConceptNode } from './Isco3143ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TechnicianRegistration {
+export namespace Isco3143CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'registrationDate'
-    | 'specialisationArea'
-    | 'technicianName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessmentRecords: FieldAssessment.ObjectSet;
-    readonly proposedVisits: ScheduledSiteVisit.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3143ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace TechnicianRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace TechnicianRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'MappingRelation'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecialisationArea'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specialisationArea: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly technicianName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace TechnicianRegistration {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TechnicianRegistration, TechnicianRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3143CrosswalkEdge, Isco3143CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TechnicianRegistration.Props = keyof TechnicianRegistration.Props,
-  > = $Osdk.Instance<TechnicianRegistration, OPTIONS, K>;
+    K extends keyof Isco3143CrosswalkEdge.Props = keyof Isco3143CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3143CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TechnicianRegistration.Props = keyof TechnicianRegistration.Props,
+    K extends keyof Isco3143CrosswalkEdge.Props = keyof Isco3143CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TechnicianRegistration extends $ObjectTypeDefinition {
+export interface Isco3143CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TechnicianRegistration';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3143CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TechnicianRegistration.ObjectSet;
-    props: TechnicianRegistration.Props;
-    linksType: TechnicianRegistration.Links;
-    strictProps: TechnicianRegistration.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TechnicianRegistration';
-    description: 'A registered forestry technician (ISCO-08 3143) with credentials, specialisation, and certification status.';
-    displayName: 'Technician Registration';
+    objectSet: Isco3143CrosswalkEdge.ObjectSet;
+    props: Isco3143CrosswalkEdge.Props;
+    linksType: Isco3143CrosswalkEdge.Links;
+    strictProps: Isco3143CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3143CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3143 concepts to external registries.';
+    displayName: 'ISCO-3143 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface TechnicianRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessmentRecords: $ObjectMetadata.Link<FieldAssessment, true>;
-      proposedVisits: $ObjectMetadata.Link<ScheduledSiteVisit, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3143ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,15 @@ export interface TechnicianRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface TechnicianRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'MappingRelation'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecialisationArea'
+       *   display name: 'RepositoryAnchorId'
        */
-      specialisationArea: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianName'
+       *   display name: 'TargetConceptCode'
        */
-      technicianName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface TechnicianRegistration extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TechnicianRegistration';
+    rid: 'ri.Isco3143CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TechnicianRegistration = {
+export const Isco3143CrosswalkEdge = {
   type: 'object',
-  apiName: 'TechnicianRegistration',
+  apiName: 'Isco3143CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TechnicianRegistration',
+    rid: 'ri.Isco3143CrosswalkEdge',
   },
-} satisfies TechnicianRegistration & { internalDoNotUseMetadata: { rid: string } } as TechnicianRegistration;
+} satisfies Isco3143CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3143CrosswalkEdge;
