@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForestStand } from './ForestStand.js';
+import type { Isco3143SchemeEntry } from './Isco3143SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TestProtocol {
+export namespace Isco3143Receipt {
   export type PropertyKeys =
-    | 'actualResult'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'expectedOutcome'
     | 'governanceStatus'
-    | 'methodologyDescription'
-    | 'protocolName'
-    | 'resultPass'
-    | 'testDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentStand: $SingleLinkAccessor<ForestStand>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3143SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,9 @@ export namespace TestProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExpectedOutcome'
-     */
-    readonly expectedOutcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +70,39 @@ export namespace TestProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'MethodologyDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly methodologyDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolName'
+     *   display name: 'ReceiptId'
      */
-    readonly protocolName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResultPass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resultPass: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDate'
+     *   display name: 'RootCid'
      */
-    readonly testDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace TestProtocol {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TestProtocol, TestProtocol.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3143Receipt, Isco3143Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestProtocol.Props = keyof TestProtocol.Props,
-  > = $Osdk.Instance<TestProtocol, OPTIONS, K>;
+    K extends keyof Isco3143Receipt.Props = keyof Isco3143Receipt.Props,
+  > = $Osdk.Instance<Isco3143Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestProtocol.Props = keyof TestProtocol.Props,
+    K extends keyof Isco3143Receipt.Props = keyof Isco3143Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TestProtocol extends $ObjectTypeDefinition {
+export interface Isco3143Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TestProtocol';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3143Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TestProtocol.ObjectSet;
-    props: TestProtocol.Props;
-    linksType: TestProtocol.Links;
-    strictProps: TestProtocol.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TestProtocol';
-    description: 'A proposed test protocol for evaluating forest stand conditions, including methodology, expected outcomes, and results.';
-    displayName: 'Test Protocol';
+    objectSet: Isco3143Receipt.ObjectSet;
+    props: Isco3143Receipt.Props;
+    linksType: Isco3143Receipt.Links;
+    strictProps: Isco3143Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3143Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3143.';
+    displayName: 'ISCO-3143 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface TestProtocol extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentStand: $ObjectMetadata.Link<ForestStand, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3143SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualResult'
+       *   display name: 'CanonicalTargetId'
        */
-      actualResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,9 @@ export interface TestProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExpectedOutcome'
-       */
-      expectedOutcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +205,39 @@ export interface TestProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MethodologyDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      methodologyDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolName'
+       *   display name: 'ReceiptId'
        */
-      protocolName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultPass'
+       *   display name: 'RepositoryAnchorId'
        */
-      resultPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDate'
+       *   display name: 'RootCid'
        */
-      testDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface TestProtocol extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TestProtocol';
+    rid: 'ri.Isco3143Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TestProtocol = {
+export const Isco3143Receipt = {
   type: 'object',
-  apiName: 'TestProtocol',
+  apiName: 'Isco3143Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TestProtocol',
+    rid: 'ri.Isco3143Receipt',
   },
-} satisfies TestProtocol & { internalDoNotUseMetadata: { rid: string } } as TestProtocol;
+} satisfies Isco3143Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3143Receipt;
